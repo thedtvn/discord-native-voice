@@ -1,17 +1,17 @@
-# discord-native-voice
+# selfcord-native-voice
 
 A native voice extension for
-[discord.py-self](https://github.com/dolfies/discord.py-self).
+[selfcord.py](https://github.com/dolfies/discord.py-self).
 
-This package plugs into discord.py-self's normal voice connection flow and adds
+This package plugs into selfcord.py's normal voice connection flow and adds
 voice receive, video, and Go Live stream support. It is meant to feel like a
 drop-in replacement for the existing `VoiceClient`.
 
 > [!IMPORTANT]
 > This project is still under active development and may have issues.
 >
-> Currently, it is only compatible with discord.py-self.
-> discord.py is not supported, but contributions towards changing this are welcome.
+> Currently, it is only compatible with selfcord.py.
+> selfcord.py is not supported, but contributions towards changing this are welcome.
 
 ## Key Features
 
@@ -30,14 +30,14 @@ drop-in replacement for the existing `VoiceClient`.
 
 **Python 3.10 or higher is required.**
 
-Install discord.py-self first, then install this extension:
+Install selfcord.py first, then install this extension:
 
 ```sh
 # Linux/macOS
-python3 -m pip install -U discord.py-self discord-native-voice
+python3 -m pip install -U selfcord.py selfcord-native-voice
 
 # Windows
-py -3 -m pip install -U discord.py-self discord-native-voice
+py -3 -m pip install -U selfcord.py selfcord-native-voice
 ```
 
 Note that [PyNaCl](https://pypi.org/project/PyNaCl/) is not required when using this extension.
@@ -54,12 +54,12 @@ python3 -m pip install -U .[dev]
 ## Quick Example
 
 > [!NOTE]
-> In the future, discord.py-self will automatically prioritize this extension's voice implementation when installed.
+> In the future, selfcord.py will automatically prioritize this extension's voice implementation when installed.
 
 Connect with the native voice client:
 
 ```python
-from discord.ext.native_voice import VoiceClient
+from selfcord.ext.native_voice import VoiceClient
 
 voice = await channel.connect(cls=VoiceClient, self_video=True)
 ```
@@ -67,7 +67,7 @@ voice = await channel.connect(cls=VoiceClient, self_video=True)
 Play a media file with audio and video:
 
 ```python
-from discord.ext.native_voice import FFmpegMediaSource, VoiceClient
+from selfcord.ext.native_voice import FFmpegMediaSource, VoiceClient
 
 voice = await channel.connect(cls=VoiceClient, self_video=True)
 
@@ -86,7 +86,7 @@ voice.play(source)
 Receive media with a callback:
 
 ```python
-from discord.ext.native_voice import MediaPacket, VoiceClient
+from selfcord.ext.native_voice import MediaPacket, VoiceClient
 
 voice = await channel.connect(cls=VoiceClient)
 
@@ -102,7 +102,7 @@ Streams use a separate `StreamClient`, created from an existing native voice
 connection.
 
 ```python
-from discord.ext.native_voice import FFmpegMediaSource, StreamClient, VoiceClient
+from selfcord.ext.native_voice import FFmpegMediaSource, StreamClient, VoiceClient
 
 voice = await channel.connect(cls=VoiceClient)
 stream = await voice.create_stream(cls=StreamClient)
@@ -132,7 +132,7 @@ Options that affect Discord's voice negotiation should be set before connecting.
 Use `with_config()` to create a configured client class:
 
 ```python
-from discord.ext.native_voice import VoiceClient
+from selfcord.ext.native_voice import VoiceClient
 
 ConfiguredVoiceClient = VoiceClient.with_config(
     rtx=False,
@@ -162,8 +162,8 @@ Docs are available at https://discord-native-voice.readthedocs.io/en/latest/inde
 
 ## Issues
 
-For now, issues should be opened under this repository. Eventually, they will be migrated to the discord.py-self repository.
+For now, issues should be opened under this repository. Eventually, they will be migrated to the selfcord.py repository.
 
 ## Links
 
-- [discord.py-self](https://github.com/dolfies/discord.py-self)
+- [selfcord.py](https://github.com/dolfies/discord.py-self)
